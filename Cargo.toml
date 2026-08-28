@@ -1,0 +1,39 @@
+[package]
+name = "poe2radar"
+version = "0.1.0"
+edition = "2021"
+description = "High-performance Rust rewrite of POE2Radar — external memory overlay for Path of Exile 2"
+license = "MIT"
+readme = "README.md"
+
+[[bin]]
+name = "poe2radar"
+path = "src/main.rs"
+
+[dependencies]
+parking_lot = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+glam = "0.29"
+thiserror = "1"
+log = "0.4"
+env_logger = "0.11"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Memory",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+] }
+hudhook = "0.6"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
