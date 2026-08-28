@@ -4,9 +4,8 @@
 //! - Memory worker (~25 Hz): batch reads, entity traversal, writes `RadarState`
 //! - Render worker (~144 Hz): reads state, draws transparent overlay
 
-use std::path::PathBuf;
-
 #[cfg(windows)]
+use std::path::PathBuf;
 use std::sync::Arc;
 #[cfg(windows)]
 use std::thread;
